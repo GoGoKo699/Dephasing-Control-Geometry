@@ -42,6 +42,14 @@ For a fixed finite noise model, when selective rotations on a shortest path are 
 
 The infimum allows arbitrary many-level coherent controls and noise-dependent durations. The finite-noise expression is a lower bound; the matching equality concerns the leading weak-noise coefficient. [Model and assumptions](science/model.md) · [Geometric proof](science/geometry.md) · [Finite-noise proof](science/finite_noise.md)
 
+## Run the selective pulse sequence
+
+1. **Select the path.** Use the known dephasing signatures of the resolved levels to compute the pair costs above. Find a simple shortest path between the endpoint levels using pairs you can drive selectively. The stated optimum is attained when this path realizes the unrestricted noise distance. The [hardware access conditions](science/control_resources.md#2-access-required-for-achievability) cover the required couplings and shifts.
+2. **Apply one pulse per forward edge for state transfer.** Prepare the initial endpoint and address successive pairs along the path. For each pair, turn on the symmetric exchange of strength Ω and lower both active levels by Ω for a time `π/(2Ω)`. This [phase-free transposition](science/constructions.md#1-a-phase-free-elementary-transposition) leaves other levels untouched in the ideal evolution. For a basis-input test, measure the output level after the final pulse and count every outcome outside the target level as an error.
+3. **Return along the path for a coherent gate.** Encode the input qubit in the two endpoint levels. Apply the forward sequence, then replay all but the final edge in reverse order. For a single helper, the order is first endpoint–helper, helper–second endpoint, first endpoint–helper. With `m` forward edges, this uses `m − 1` helper levels and `2m − 1` pulses. The ideal sequence swaps the endpoints and acts as the identity on the helper levels. A [controlled gate](science/constructions.md#controlled-extension) requires the pair coupling and shift conditioned on the control-one state.
+
+The coherent gate uses no measurement. Its duration is the pulse count times `π/(2Ω)`. The [phase and leakage accounting](science/constructions.md#6-logical-phase-transverse-and-leakage-weights) tracks the additional costs of maintaining coherence during that time.
+
 ## Consequences and resource costs
 
 | Setting | Result | Resource or operational boundary |
